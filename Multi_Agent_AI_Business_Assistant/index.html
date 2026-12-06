@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAI — Multi-Agent Business Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">M</span><span>MAI<span class="brand-muted"> / BUSINESS OS</span></span></a>
+  <div class="top-right"><span class="live-dot"></span><span>ALL SYSTEMS OPERATIONAL</span><span class="avatar">AD</span></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">INTELLIGENT ENTERPRISE WORKFLOW AUTOMATION</div>
+      <h1>Your business,<br><span>orchestrated by AI.</span></h1>
+      <p>A coordinated team of specialist agents turns business requests into trackable actions, decisions and measurable outcomes.</p>
+      <div class="hero-actions"><button class="primary" id="runDemo">▶ Run workflow demo</button><button class="secondary" id="resetDemo">↺ Reset</button></div>
+      <div class="hero-metrics"><div><b>06</b><small>Specialist agents</small></div><div><b>04</b><small>Workflow stages</small></div><div><b>24/7</b><small>Ready to assist</small></div></div>
+    </div>
+    <div class="orbital-wrap" aria-label="3D-inspired multi-agent system visualization">
+      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core"><div class="core-inner">AI<span>CORE</span></div></div>
+      <div class="node n1"><i>⌕</i><span>Research</span></div><div class="node n2"><i>▤</i><span>Analysis</span></div>
+      <div class="node n3"><i>✦</i><span>Planning</span></div><div class="node n4"><i>↗</i><span>Execution</span></div>
+      <div class="node n5"><i>✓</i><span>Quality</span></div><div class="node n6"><i>◈</i><span>Reports</span></div>
+      <div class="orbit-label">MULTI-AGENT ORCHESTRATION</div>
+    </div>
+  </section>
+
+  <section class="section-head"><div><div class="eyebrow">CONTROL CENTER</div><h2>Workflow command deck</h2></div><span class="pill"><span class="live-dot"></span> Demo environment</span></section>
+  <section class="dashboard-grid">
+    <article class="panel input-panel">
+      <div class="panel-head"><div><span class="step">01</span><h3>Business request</h3></div><span class="tag">INPUT</span></div>
+      <label for="request">Describe the task you want the agents to complete</label>
+      <textarea id="request" placeholder="Example: Research the market, compare competitors, prepare a launch plan and create an executive summary.">Research the market, compare competitors, prepare a launch plan and create an executive summary.</textarea>
+      <div class="input-row"><div><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>High</option><option>Urgent</option></select></div><div><label for="department">Department</label><select id="department"><option>Business Strategy</option><option>Sales & Marketing</option><option>Operations</option><option>Finance</option><option>Human Resources</option></select></div></div>
+      <button class="primary full" id="submitRequest">Send to agent team <span>→</span></button>
+      <p class="hint">Demo mode uses sample outputs. Connect an LLM/API and business tools for live execution.</p>
+    </article>
+    <article class="panel pipeline-panel">
+      <div class="panel-head"><div><span class="step">02</span><h3>Agent pipeline</h3></div><span class="tag">LIVE STATUS</span></div>
+      <div class="pipeline" id="pipeline">
+        <div class="agent-row" data-agent="coordinator"><div class="agent-icon purple">✧</div><div class="agent-info"><b>Orchestrator Agent</b><small>Breaks request into tasks & delegates</small></div><span class="status">Ready</span></div>
+        <div class="connector"></div>
+        <div class="agent-row" data-agent="research"><div class="agent-icon blue">⌕</div><div class="agent-info"><b>Research Agent</b><small>Collects context and market signals</small></div><span class="status">Ready</span></div>
+        <div class="connector"></div>
+        <div class="agent-row" data-agent="analyst"><div class="agent-icon cyan">▥</div><div class="agent-info"><b>Analysis Agent</b><small>Evaluates data, risks and opportunities</small></div><span class="status">Ready</span></div>
+        <div class="connector"></div>
+        <div class="agent-row" data-agent="planner"><div class="agent-icon orange">⌘</div><div class="agent-info"><b>Planning Agent</b><small>Builds an actionable execution plan</small></div><span class="status">Ready</span></div>
+        <div class="connector"></div>
+        <div class="agent-row" data-agent="executor"><div class="agent-icon green">↗</div><div class="agent-info"><b>Execution Agent</b><small>Prepares tasks and deliverables</small></div><span class="status">Ready</span></div>
+        <div class="connector"></div>
+        <div class="agent-row" data-agent="quality"><div class="agent-icon pink">✓</div><div class="agent-info"><b>Quality & Report Agent</b><small>Checks consistency and summarizes</small></div><span class="status">Ready</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="results-grid">
+    <article class="panel output-panel">
+      <div class="panel-head"><div><span class="step">03</span><h3>Generated business outputs</h3></div><span class="tag output-tag">OUTPUT</span></div>
+      <div id="emptyState" class="empty-state"><div class="empty-icon">◇</div><b>Your deliverables will appear here</b><p>Submit a request or run the workflow demo to generate a sample result.</p></div>
+      <div id="outputContent" class="output-content hidden">
+        <div class="output-banner"><span>✓</span><div><b>Workflow completed</b><small id="outputSummary">Your business request has been processed.</small></div></div>
+        <div class="deliverable"><div class="deliverable-icon">▤</div><div><b>Executive summary</b><p id="summaryText"></p></div></div>
+        <div class="deliverable"><div class="deliverable-icon">⌘</div><div><b>Recommended action plan</b><ol id="actionList"></ol></div></div>
+        <div class="deliverable"><div class="deliverable-icon">◉</div><div><b>Risk & opportunity snapshot</b><p id="riskText"></p></div></div>
+        <button class="secondary export-btn" id="copyOutput">Copy report</button>
+      </div>
+    </article>
+    <article class="panel activity-panel">
+      <div class="panel-head"><div><span class="step">04</span><h3>Activity & audit trail</h3></div><span class="tag">TRACE</span></div>
+      <div id="activityLog" class="activity-log"><div class="log-entry"><span class="log-dot"></span><div><b>System initialized</b><small>Agent team is ready for a request.</small></div><time>NOW</time></div></div>
+      <div class="trust-note"><span>⌑</span><div><b>Human-in-the-loop control</b><p>Review recommendations before external actions, financial changes or customer communications are executed.</p></div></div>
+    </article>
+  </section>
+  <footer><span>MAI — MULTI-AGENT AI BUSINESS ASSISTANT</span><span>Prototype • Intelligent enterprise workflow automation</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
